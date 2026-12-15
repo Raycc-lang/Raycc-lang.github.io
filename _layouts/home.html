@@ -284,7 +284,7 @@
 </head>
 <body>
 {% assign featured_post = site.posts | where_exp: "p", "p.path contains 'htdp1'" | first %}
-{% assign featured_translation = site.translations | where: 'translation_key', 'arch-linux-router' | where_exp: 'item', 'item.published != false' | first %}
+{% assign featured_translation = site.translations | where: 'translation_key', 'how-to-design-programs' | where_exp: 'item', 'item.published != false' | first %}
 
 <header>
   <div class="inner">
@@ -292,7 +292,7 @@
       <nav class="topnav" aria-label="{% if page.lang == 'en' %}Primary{% else %}主导航{% endif %}">
         {% if page.lang == 'en' %}
         <a href="{{ '/en/posts/' | relative_url }}">English articles</a>
-        <a href="{{ '/series/' | relative_url }}" hreflang="zh-CN">Series (中文)</a>
+        <a href="{{ '/en/series/' | relative_url }}">Series</a>
         <a href="{{ '/about/' | relative_url }}">About Me</a>
         <a href="#contact-en">Connect</a>
         {% else %}
@@ -341,7 +341,7 @@
         <article class="feature">
           <div class="tag">/ ARTICLE</div>
           <h3><a href="{{ featured_translation.url | relative_url }}">{{ featured_translation.title | escape }}</a></h3>
-          <p>How network interfaces, packet forwarding, and address translation fit together in a Linux router.</p>
+          <p>If you've ever wondered what programming is really about, this article walks through the thinking process from a real-world problem to working code.</p>
           <a class="read" href="{{ featured_translation.url | relative_url }}">Read article</a>
         </article>
         {% endif %}
