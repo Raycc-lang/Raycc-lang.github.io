@@ -63,7 +63,7 @@ english_archive = html('/en/posts/').css('a.post-link').map { |a| a['href'] }
 check(english_archive.size == translations.count { |_, data| data['published'] != false }, 'English archive count mismatch')
 check(english_archive.all? { |url| url.start_with?('/en/') }, 'Chinese posts leaked into English archive')
 
-%w[/ /en/ /en/posts/].each do |url|
+%w[/ /en/ /en/posts/ /series/ /en/series/].each do |url|
   doc = html(url)
   check(doc.at('html')['lang'] == (url.start_with?('/en/') ? 'en' : 'zh-CN'), "Incorrect page language: #{url}")
 end
