@@ -1,6 +1,9 @@
 ---
 title: 系列合集
+lang: zh-CN
 permalink: /series/
+counterpart_url: /en/series/
+counterpart_lang: en
 series: true
 ---
 
@@ -9,7 +12,7 @@ series: true
   Find all index pages under the series/ directory, excluding this page.
 {% endcomment %}
 {% assign series_pages = site.pages | where_exp: 'p', 'p.path contains "series/"' %}
-{% assign series_indexes = series_pages | where: 'name', 'index.md' %}
+{% assign series_indexes = series_pages | where: 'name', 'index.md' | where_exp: 'p', 'p.lang != "en"' %}
 {% assign series_indexes = series_indexes | where_exp: 'p', 'p.url != page.url' %}
 {% assign series_list = series_indexes | sort: 'title' %}
 
